@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 19:09:37 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 19:41:40 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,31 +21,43 @@
 // GET THE PHILOS TO START WITH DIFFERENT FORKS DEPENDING ON THEIR POSITION (ODD WITH LEFT, EVEN WITH RIGHT)
 static void	take_forks(t_philo *p)
 {
-	printf("picking up forks\n");
-	// for each fork
-	// lock mutex
-	if(pthread_mutex_lock(&p->data->forks[p->left_fork]))
+	printf("%i picking up forks\n", p->id);
+	if (p->id % 2)
 	{
-		// error handling
-		return ;
+		if (pthread_mutex_lock(&p->data->forks[p->left_fork]))
+		{
+			// error handling
+			return ;
+		}
+		if (pthread_mutex_lock(&p->data->forks[p->right_fork]))
+		{
+			// error handling
+			return ;
+		}
 	}
-	// if the second is not available, drop the first?
-	if(pthread_mutex_lock(&p->data->forks[p->right_fork]))
+	else
 	{
-		// error handling
-		return ;
+		if (pthread_mutex_lock(&p->data->forks[p->right_fork]))
+		{
+			// error handling
+			return ;
+		}
+		if (pthread_mutex_lock(&p->data->forks[p->left_fork]))
+		{
+			// error handling
+			return ;
+		}
 	}
 }
 
 static void	drop_forks(t_philo *p)
 {
-	printf("dropping forks\n");
+	printf("%i dropping forks\n", p->id);
 	if(pthread_mutex_unlock(&p->data->forks[p->left_fork]))
 	{
 		// error handling
 		return ;
 	}
-	// if the second is not available, drop the first?
 	if(pthread_mutex_unlock(&p->data->forks[p->right_fork]))
 	{
 		// error handling
@@ -56,22 +68,26 @@ static void	drop_forks(t_philo *p)
 static void	eat(t_philo *p)
 {
 	take_forks(p);
-	printf("eating\n");
-	usleep(p->data->time_to_eat);
+	printf("%i eating\n", p->id);
+	usleep(p->data->time_to_eat * 1000);
 	drop_forks(p);
 }
 
 void	*philo(void *arg)
 {
 	t_philo	*p = (t_philo *)arg;
+	int	i = 0;
 
-	// eat
-	eat(p);
-	// sleep
-	printf("sleeping 100K\n");
-	usleep(100000);
-	// think
-	printf("thinking 100K\n");
-	usleep(100000);
+	while (i < 10)
+	{
+		// eat
+		eat(p);
+		// sleep
+		printf("sleeping 100K\n");
+		usleep(p->data->time_to_sleep);
+		// think
+		printf("thinking 100K\n");
+		i++;
+	}
 	return (NULL);
 }
