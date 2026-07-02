@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 00:55:23 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 20:14:05 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 23:59:32 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,14 @@ static int	init_forks(t_data *data)
 		printf("Malloc error\n");
 		return (0);
 	}
-	while (data->forks_initialised < n_philos)
+	while (data->eating_mx_initialised < n_philos)
 	{
-		if (pthread_mutex_init(&data->forks[data->forks_initialised], NULL))
+		if (pthread_mutex_init(&data->forks[data->forks_mx_initialised], NULL))
 			return (0);
-		data->forks_initialised++;
+		data->forks_mx_initialised++;
+		if (pthread_mutex_init(&data->philos[data->eating_mx_initialised].eating_mutex, NULL))
+			return (0);
+		data->eating_mx_initialised++;
 	}
 	return (1);
 }
@@ -45,6 +48,7 @@ static int	init_philos(t_data *data)
 		printf("Malloc error\n");
 		return (0);
 	}
+	memset(data->philos, 0, n_philos * sizeof(t_philo));
 	while (i < n_philos)
 	{
 		data->philos[i].id = i + 1;
@@ -58,7 +62,7 @@ static int	init_philos(t_data *data)
 
 int	init_forks_and_philos(t_data *data)
 {
-	if (!init_forks(data) || !init_philos(data))
+	if (!init_philos(data) || !init_forks(data))
 		return (0);
 	return (1);
 }

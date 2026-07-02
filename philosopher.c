@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 20:04:57 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 00:09:44 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,9 +67,14 @@ static void	drop_forks(t_philo *p)
 	}
 }
 
+// ADD EVER HANDLING TO MUTEX LOCKING AND UNLOCKING
 static void	eat(t_philo *p)
 {
 	take_forks(p);
+	pthread_mutex_lock(&p->eating_mutex);
+	p->last_meal_time = get_time();
+	p->meals_eaten++;
+	pthread_mutex_unlock(&p->eating_mutex);
 	print_phil(p, "is eating");
 	usleep(p->data->time_to_eat * 1000);
 	drop_forks(p);
@@ -77,17 +82,25 @@ static void	eat(t_philo *p)
 
 void	*philo(void *arg)
 {
-	t_philo	*p = (t_philo *)arg;
-	int	i = 0;
-
+	int			i;
+	t_philo		*p;
+	int			meals_to_eat;
+	
+	i = 0;
+	p = (t_philo *)arg;
+	meals_to_eat = p->data->meals_to_eat;
+	// CHANGE TO WHILE (1)
 	while (i < 10)
 	{
-		// eat
+		if (meals_to_eat != -1)
+		{
+			// FIX MEEEE
+			if (p->meals_eaten >= meals_to_eat)
+				return (NULL);
+		}
 		eat(p);
-		// sleep
 		print_phil(p, "is sleeping");
 		usleep(p->data->time_to_sleep * 1000);
-		// think
 		print_phil(p, "is thinking");
 		i++;
 	}

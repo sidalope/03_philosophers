@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:49 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 19:53:33 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 23:49:53 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,14 @@ typedef struct s_data t_data;
 
 typedef struct s_philo
 {
-	int			id;
-	pthread_t	thread;
-	int			left_fork;
-	int			right_fork;
-	t_data		*data;
+	int					id;
+	pthread_t			thread;
+	int					left_fork;
+	int					right_fork;
+	long				meals_eaten;
+	long				last_meal_time;
+	pthread_mutex_t		eating_mutex;
+	t_data				*data;
 }				t_philo;
 
 typedef struct s_data
@@ -35,12 +38,16 @@ typedef struct s_data
 	pthread_mutex_t		*forks;
 	t_philo				*philos;
 	pthread_mutex_t		print_lock;
-	int					forks_initialised;
+	int					stop_flag;
+	pthread_mutex_t		stop_mutex;
+	int					forks_mx_initialised;
+	int					eating_mx_initialised;
 	long				start_time;
 	int					n_philos;
 	long				time_to_eat;
 	long				time_to_sleep;
 	long				time_to_die;
+	int					meals_to_eat;
 }				t_data;
 
 // Utils

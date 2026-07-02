@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 20:09:59 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 23:55:17 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,16 @@ void	cleanup(t_data *data)
 	i = 0;
 	// MAKE SURE THE MUTEXES ARE UNLOCKED BEFORE DESTROYING
 	pthread_mutex_destroy(&data->print_lock);
-	while (i < data->forks_initialised)
+	pthread_mutex_destroy(&data->stop_mutex);
+	while (i < data->forks_mx_initialised)
 		pthread_mutex_destroy(&data->forks[i++]);
-	// free arrays
+	i = 0;
+	while (i < data->eating_mx_initialised)
+		pthread_mutex_destroy(&data->philos[i++].eating_mutex);
 	free(data->forks);
 	free(data->philos);
-	// Make sure threads are dead?
 }
 
-// initialize
-// handle errors
-// run the monitor
-// 		should the monitor initialize first?
-// cleanup threads and mutexes
 int	main(int argc, char *argv[])
 {
 	int			i;
@@ -39,7 +36,7 @@ int	main(int argc, char *argv[])
 	
 	// double check this
 	// validate content of argvs
-	if (argc != 5)
+	if (argc < 5 || argc > 6)
 		return (1);
 	i = 0;
 	memset(&data, 0, sizeof(t_data));
@@ -47,16 +44,24 @@ int	main(int argc, char *argv[])
 	data.time_to_die = ft_atoi(argv[2]);
 	data.time_to_eat = ft_atoi(argv[3]);
 	data.time_to_sleep = ft_atoi(argv[4]);
+	data.meals_to_eat = -1;
+	if (argv[5])
+		data.meals_to_eat = ft_atoi(argv[5]);
+	if (data.meals_to_eat == 0)
+		return (0);
 	if (pthread_mutex_init(&data.print_lock, NULL))
 		return (1);
+	if (pthread_mutex_init(&data.stop_mutex, NULL))
+	{
+		pthread_mutex_destroy(&data.print_lock);
+		return (1);
+	}
 	if (!init_forks_and_philos(&data))
 	{
 		cleanup(&data);
 		return (1);
 	}
-	
 	data.start_time = get_time();
-	// loop create philos
 	while (i < data.n_philos)
 	{
 		if(pthread_create(&data.philos[i].thread, NULL, philo, &data.philos[i]))
@@ -77,8 +82,6 @@ int	main(int argc, char *argv[])
 		pthread_join(data.philos[i].thread, NULL);
 		i++;
 	}
-	// clean up
-	// force mutex release?
 	cleanup(&data);
 	return (0);
 }
