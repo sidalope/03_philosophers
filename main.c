@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 18:12:08 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 18:33:31 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,10 +70,7 @@ int	main(int argc, char *argv[])
 			// on error, TELL THE MONITOR THAT EVERYTHING HAS TO STOP
 			// join back any created threads
 			while (i)
-			{
-				pthread_join(data.philos[i].thread, NULL);
-				i++;
-			}
+				pthread_join(data.philos[--i].thread, NULL);
 			break ;
 		}
 		i++;
