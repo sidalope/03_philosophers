@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 00:55:23 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 12:53:08 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 18:48:23 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ static int	init_philos(t_data *data)
 	}
 	while (i < n_philos)
 	{
+		data->philos[i].data = data;
 		data->philos[i].left_fork = i;
 		data->philos[i].right_fork = (i + 1) % n_philos;
 		i++;
