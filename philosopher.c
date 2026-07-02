@@ -6,25 +6,25 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 12:23:24 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 12:59:37 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	take_forks(t_philo *p)
+static void	take_forks(t_philo *p)
 {
 	(void)p;
 	printf("picking up forks");
 }
 
-void	drop_forks(t_philo *p)
+static void	drop_forks(t_philo *p)
 {
 	(void)p;
 	printf("dropping forks");
 }
 
-void	eat(t_philo *p)
+static void	eat(t_philo *p)
 {
 	(void)p;
 	printf("eating");

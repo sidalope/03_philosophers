@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 00:55:23 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 02:04:44 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 12:53:08 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,22 +47,21 @@ static int	init_philos(t_data *data)
 	}
 	while (i < n_philos)
 	{
-		// pthread_create();
-		// if (pthread_mutex_init(&data->forks[i], NULL))
-		// 	return (0);
-		// i++;
+		data->philos[i].left_fork = i;
+		data->philos[i].right_fork = (i + 1) % n_philos;
+		i++;
 	}
 	return (1);
 }
 
 int	init_forks_and_philos(t_data *data)
 {
-	int		n_philos;
+	// int		n_philos;
 
-	n_philos = data->n_philos;
+	// n_philos = data->n_philos;
 	if (!init_forks(data) || !init_philos(data))
 		return (0);
 	// mutex and thread creation error handling
-	
+	printf("Initialized everything\n");
 	return (1);
 }
