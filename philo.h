@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:49 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 02:04:49 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 11:45:12 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef struct s_philo
 	pthread_t	thread;
 	int			left_fork;
 	int			right_fork;
-	t_data		data;
+	t_data		*data;
 }				t_philo;
 
 typedef struct s_data
