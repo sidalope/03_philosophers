@@ -1,0 +1,46 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/06/07 22:59:16 by abisiani          #+#    #+#              #
+#    Updated: 2026/07/02 01:04:42 by abisani          ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+.PHONY: all clean fclean re test
+
+NAME	= philo
+
+CC		= cc
+CFLAGS	= -Wall -Werror -Wextra
+LDFLAGS	= -pthread
+
+OBJ_DIR = obj
+
+HEADERS = philo.h
+SRC = main.c init.c utils.c
+
+OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o))
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $(NAME)
+
+$(OBJ_DIR)/%.o: %.c $(HEADERS)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(OBJ_DIR)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+test: $(NAME)
+	bash tests/run_tests.sh
