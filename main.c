@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 18:45:12 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 20:09:59 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,8 @@ int	main(int argc, char *argv[])
 		cleanup(&data);
 		return (1);
 	}
-
-	// printf("%i, %li, %li, %li\n", data.n_philos, data.time_to_die, data.time_to_eat, data.time_to_sleep);
-	// printf("\nPrint fork indexes\n");
-	// for (int i = 0; i < data.n_philos; i++)
-	// {
-	// 	printf("%i, %i\n", data.philos[i].left_fork, data.philos[i].right_fork);
-	// }
 	
+	data.start_time = get_time();
 	// loop create philos
 	while (i < data.n_philos)
 	{

@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 00:55:23 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 19:19:52 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 20:14:05 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,7 @@ static int	init_philos(t_data *data)
 
 int	init_forks_and_philos(t_data *data)
 {
-	// int		n_philos;
-
-	// n_philos = data->n_philos;
 	if (!init_forks(data) || !init_philos(data))
 		return (0);
-	// mutex and thread creation error handling
-	printf("Initialized everything\n");
 	return (1);
 }
