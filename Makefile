@@ -6,7 +6,7 @@
 #    By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 22:59:16 by abisiani          #+#    #+#              #
-#    Updated: 2026/07/02 12:13:54 by abisani          ###   ########.fr        #
+#    Updated: 2026/07/02 13:05:58 by abisani          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,9 +30,11 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $(NAME)
 
-$(OBJ_DIR)/%.o: %.c $(HEADERS)
-	mkdir -p $(dir $@)
+$(OBJ_DIR)/%.o: %.c $(HEADERS) | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR):
+	mkdir -p $(dir $@)
 
 clean:
 	rm -rf $(OBJ_DIR)
