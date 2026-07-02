@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 12:59:37 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 18:18:08 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,19 @@
 static void	take_forks(t_philo *p)
 {
 	(void)p;
-	printf("picking up forks");
+	printf("picking up forks\n");
 }
 
 static void	drop_forks(t_philo *p)
 {
 	(void)p;
-	printf("dropping forks");
+	printf("dropping forks\n");
 }
 
 static void	eat(t_philo *p)
 {
 	(void)p;
-	printf("eating");
+	printf("eating\n");
 }
 
 void	*philo(void *arg)
@@ -41,11 +41,10 @@ void	*philo(void *arg)
 	// drop forks
 	drop_forks(p);
 	// sleep
-	printf("sleeping 100K");
-
+	printf("sleeping 100K\n");
 	usleep(100000);
 	// think
-	printf("thinking 100K");
+	printf("thinking 100K\n");
 	usleep(100000);
 	return (NULL);
 }

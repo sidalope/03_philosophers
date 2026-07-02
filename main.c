@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 13:02:29 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 18:12:08 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,14 @@ void	cleanup(t_data *data)
 // cleanup threads and mutexes
 int	main(int argc, char *argv[])
 {
-	t_data				data;
+	int			i;
+	t_data		data;
 	
 	// double check this
 	// validate content of argvs
 	if (argc != 5)
 		return (1);
-
+	i = 0;
 	memset(&data, 0, sizeof(t_data));
 	data.n_philos = ft_atoi(argv[1]);
 	data.time_to_die = ft_atoi(argv[2]);
@@ -54,17 +55,39 @@ int	main(int argc, char *argv[])
 		return (1);
 	}
 
-	printf("%i, %li, %li, %li\n", data.n_philos, data.time_to_die, data.time_to_eat, data.time_to_sleep);
-	printf("\nPrint fork indexes\n");
-	for (int i = 0; i < data.n_philos; i++)
-	{
-		printf("%i, %i\n", data.philos[i].left_fork, data.philos[i].right_fork);
-	}
+	// printf("%i, %li, %li, %li\n", data.n_philos, data.time_to_die, data.time_to_eat, data.time_to_sleep);
+	// printf("\nPrint fork indexes\n");
+	// for (int i = 0; i < data.n_philos; i++)
+	// {
+	// 	printf("%i, %i\n", data.philos[i].left_fork, data.philos[i].right_fork);
+	// }
 	
 	// loop create philos
+	while (i < data.n_philos)
+	{
+		if(pthread_create(&data.philos[i].thread, NULL, philo, &data))
+		{
+			// on error, TELL THE MONITOR THAT EVERYTHING HAS TO STOP
+			// join back any created threads
+			while (i)
+			{
+				pthread_join(data.philos[i].thread, NULL);
+				i++;
+			}
+			break ;
+		}
+		i++;
+	}
 	
-	// join all the philos back
-	// clea up
-
+	// signal end of the simulation then join all the philos back
+	i = 0;
+	while (i < data.n_philos)
+	{
+		pthread_join(data.philos[i].thread, NULL);
+		i++;
+	}
+	// clean up
+	// force mutex release?
+	cleanup(&data);
 	return (0);
 }
