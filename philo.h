@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:49 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 23:49:53 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 00:31:26 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,5 +61,10 @@ int		init_forks_and_philos(t_data *data);
 
 // Main philo behaviour
 void	*philo(void *arg);
+
+// Monitoring
+void	set_stopped(t_data *data);
+int		is_stopped(t_data *data);
+void	monitor(t_data *data);
 
 #endif

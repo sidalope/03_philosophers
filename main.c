@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 23:55:17 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 00:30:19 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ int	main(int argc, char *argv[])
 		}
 		i++;
 	}
-	
+	monitor(&data);
 	// signal end of the simulation then join all the philos back
 	i = 0;
 	while (i < data.n_philos)
