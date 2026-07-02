@@ -6,7 +6,7 @@
 #    By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 22:59:16 by abisiani          #+#    #+#              #
-#    Updated: 2026/07/02 18:15:28 by abisani          ###   ########.fr        #
+#    Updated: 2026/07/02 20:06:15 by abisani          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@ LDFLAGS	= -pthread
 OBJ_DIR = obj
 
 HEADERS = philo.h
-SRC = main.c init.c utils.c philosopher.c
+SRC = main.c utils.c init.c print.c philosopher.c
 
 OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o))
 

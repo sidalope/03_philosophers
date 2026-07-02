@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 19:41:40 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/02 20:04:57 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@
 // GET THE PHILOS TO START WITH DIFFERENT FORKS DEPENDING ON THEIR POSITION (ODD WITH LEFT, EVEN WITH RIGHT)
 static void	take_forks(t_philo *p)
 {
-	printf("%i picking up forks\n", p->id);
 	if (p->id % 2)
 	{
 		if (pthread_mutex_lock(&p->data->forks[p->left_fork]))
@@ -29,11 +28,13 @@ static void	take_forks(t_philo *p)
 			// error handling
 			return ;
 		}
+		print_phil(p, "has taken a fork");
 		if (pthread_mutex_lock(&p->data->forks[p->right_fork]))
 		{
 			// error handling
 			return ;
 		}
+		print_phil(p, "has taken a fork");
 	}
 	else
 	{
@@ -42,17 +43,18 @@ static void	take_forks(t_philo *p)
 			// error handling
 			return ;
 		}
+		print_phil(p, "has taken a fork");
 		if (pthread_mutex_lock(&p->data->forks[p->left_fork]))
 		{
 			// error handling
 			return ;
 		}
+		print_phil(p, "has taken a fork");
 	}
 }
 
 static void	drop_forks(t_philo *p)
 {
-	printf("%i dropping forks\n", p->id);
 	if(pthread_mutex_unlock(&p->data->forks[p->left_fork]))
 	{
 		// error handling
@@ -68,7 +70,7 @@ static void	drop_forks(t_philo *p)
 static void	eat(t_philo *p)
 {
 	take_forks(p);
-	printf("%i eating\n", p->id);
+	print_phil(p, "is eating");
 	usleep(p->data->time_to_eat * 1000);
 	drop_forks(p);
 }
@@ -83,10 +85,10 @@ void	*philo(void *arg)
 		// eat
 		eat(p);
 		// sleep
-		printf("sleeping 100K\n");
-		usleep(p->data->time_to_sleep);
+		print_phil(p, "is sleeping");
+		usleep(p->data->time_to_sleep * 1000);
 		// think
-		printf("thinking 100K\n");
+		print_phil(p, "is thinking");
 		i++;
 	}
 	return (NULL);
