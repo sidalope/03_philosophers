@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 00:30:19 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 09:12:59 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ int	main(int argc, char *argv[])
 	data.start_time = get_time();
 	while (i < data.n_philos)
 	{
+		data.philos[i].last_eaten = data.start_time;
 		if(pthread_create(&data.philos[i].thread, NULL, philo, &data.philos[i]))
 		{
 			// on error, TELL THE MONITOR THAT EVERYTHING HAS TO STOP

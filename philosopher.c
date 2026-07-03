@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 00:09:44 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 09:12:59 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static void	eat(t_philo *p)
 {
 	take_forks(p);
 	pthread_mutex_lock(&p->eating_mutex);
-	p->last_meal_time = get_time();
+	p->last_eaten = get_time();
 	p->meals_eaten++;
 	pthread_mutex_unlock(&p->eating_mutex);
 	print_phil(p, "is eating");
@@ -89,12 +89,12 @@ void	*philo(void *arg)
 	i = 0;
 	p = (t_philo *)arg;
 	meals_to_eat = p->data->meals_to_eat;
-	// CHANGE TO WHILE (1)
-	while (i < 10)
+	while (!is_stopped(p->data))
 	{
 		if (meals_to_eat != -1)
 		{
 			// FIX MEEEE
+			// And use the mutex
 			if (p->meals_eaten >= meals_to_eat)
 				return (NULL);
 		}

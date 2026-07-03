@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:49 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 00:31:26 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 09:12:59 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ typedef struct s_philo
 	int					left_fork;
 	int					right_fork;
 	long				meals_eaten;
-	long				last_meal_time;
+	long				last_eaten;
 	pthread_mutex_t		eating_mutex;
 	t_data				*data;
 }				t_philo;

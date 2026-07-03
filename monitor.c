@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 20:30:39 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 00:27:58 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 09:15:11 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,23 +35,34 @@ int	is_stopped(t_data *data)
 void	monitor(t_data *data)
 {
 	int			i;
-	int			n_philos;
-	t_philo		*philos;
+	int			still_eating;
 
 	i = 0;
-	n_philos = data->n_philos;
-	philos = data->philos;
-	while (1)
+	still_eating = 0;
+	while (!is_stopped(data))
 	{
-		while (i < n_philos)
+		while (i < data->n_philos)
 		{
-			if (get_time() - philos[i].last_meal_time >= data->time_to_die)
+			// USE THE MUTEX
+			if (get_time() - data->philos[i].last_eaten >= data->time_to_die)
 			{
+				pthread_mutex_lock(&data->print_lock);
+				printf("%li %i %s\n",
+					get_time() - data->start_time, data->philos[i].id, "died");
 				set_stopped(data);
-				print_phil(&philos[i], "died");
+				pthread_mutex_lock(&data->print_lock);
+				return ;
 			}
-			i++;	
+			// USE THE MUTEX
+			if (data->meals_to_eat != -1
+					&& data->philos[i].meals_eaten < data->meals_to_eat)
+				still_eating = 1;
+			i++;
 		}
+		if (data->meals_to_eat != -1 && !still_eating)
+			set_stopped(data);
+		still_eating = 0;
 		i = 0;
+		usleep(500);
 	}
 }
