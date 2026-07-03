@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 20:30:39 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 09:15:11 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 10:17:18 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	monitor(t_data *data)
 				printf("%li %i %s\n",
 					get_time() - data->start_time, data->philos[i].id, "died");
 				set_stopped(data);
-				pthread_mutex_lock(&data->print_lock);
+				pthread_mutex_unlock(&data->print_lock);
 				return ;
 			}
 			// USE THE MUTEX
