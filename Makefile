@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+         #
+#    By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 22:59:16 by abisiani          #+#    #+#              #
-#    Updated: 2026/07/03 00:31:42 by abisani          ###   ########.fr        #
+#    Updated: 2026/07/03 22:10:00 by abisiani         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 

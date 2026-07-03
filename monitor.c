@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   monitor.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 20:30:39 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 14:29:01 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 22:10:09 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,42 +29,58 @@ int	is_stopped(t_data *data)
 	return (is_stopped);
 }
 
+static void	kill_philo(t_data *data, int i)
+{
+	pthread_mutex_lock(&data->print_lock);
+	printf("%li %i %s\n",
+		get_time() - data->start_time, data->philos[i].id, "died");
+	set_stopped(data);
+	pthread_mutex_unlock(&data->print_lock);
+}
+
+static int	check_philo(t_data *data, int *still_eating, int i)
+{
+	long		last_eaten;
+	int			meals_eaten;
+
+	pthread_mutex_lock(&data->philos[i].eating_mutex);
+	last_eaten = data->philos[i].last_eaten;
+	meals_eaten = data->philos[i].meals_eaten;
+	pthread_mutex_unlock(&data->philos[i].eating_mutex);
+	if (data->meals_to_eat != -1
+		&& meals_eaten >= data->meals_to_eat)
+		return (0);
+	else if (get_time() - last_eaten >= data->time_to_die)
+	{
+		kill_philo(data, i);
+		return (1);
+	}
+	if (data->meals_to_eat != -1)
+		*still_eating = 1;
+	return (0);
+}
+
+/*
+while the simulation has not been stopped
+check every philosopher for survival and satiety
+*/
 void	monitor(t_data *data)
 {
 	int			i;
 	int			still_eating;
-	long		last_eaten;
 
-	i = 0;
-	still_eating = 0;
-	last_eaten = 0;
 	while (!is_stopped(data))
 	{
+		i = 0;
+		still_eating = 0;
 		while (i < data->n_philos)
 		{
-			pthread_mutex_lock(&data->philos[i].eating_mutex);
-			last_eaten = data->philos[i].last_eaten;
-			pthread_mutex_unlock(&data->philos[i].eating_mutex);
-			if (get_time() - last_eaten >= data->time_to_die)
-			{
-				pthread_mutex_lock(&data->print_lock);
-				printf("%li %i %s\n",
-					get_time() - data->start_time, data->philos[i].id, "died");
-				set_stopped(data);
-				pthread_mutex_unlock(&data->print_lock);
+			if (check_philo(data, &still_eating, i))
 				return ;
-			}
-			pthread_mutex_lock(&data->philos[i].eating_mutex);
-			if (data->meals_to_eat != -1
-				&& data->philos[i].meals_eaten < data->meals_to_eat)
-				still_eating = 1;
-			pthread_mutex_unlock(&data->philos[i].eating_mutex);
 			i++;
 		}
 		if (data->meals_to_eat != -1 && !still_eating)
 			set_stopped(data);
-		still_eating = 0;
-		i = 0;
 		usleep(100);
 	}
 }

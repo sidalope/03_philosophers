@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philo.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:49 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 13:51:06 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 22:10:02 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef struct s_philo
 	pthread_t			thread;
 	int					left_fork;
 	int					right_fork;
-	long				meals_eaten;
+	int					meals_eaten;
 	long				last_eaten;
 	pthread_mutex_t		eating_mutex;
 	t_data				*data;
@@ -60,6 +60,7 @@ void	print_phil(t_philo *p, char *txt);
 
 // Init
 int		init_forks_and_philos(t_data *data);
+int		validate_input_and_init(char *argv[], t_data *data);
 
 // Main philo behaviour
 void	*philo(void *arg);

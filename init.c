@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 00:55:23 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 13:50:26 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 22:10:04 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,34 @@ static int	init_philos(t_data *data)
 		data->philos[i].left_fork = i;
 		data->philos[i].right_fork = (i + 1) % n_philos;
 		i++;
+	}
+	return (1);
+}
+
+int	validate_input_and_init(char *argv[], t_data *data)
+{
+	int		i;
+
+	i = 1;
+	while (argv[i])
+	{
+		if (philo_atoi(argv[i]) < 1)
+			return (0);
+		i++;
+	}
+	data->n_philos = philo_atoi(argv[1]);
+	data->time_to_die = philo_atoi(argv[2]);
+	data->time_to_eat = philo_atoi(argv[3]);
+	data->time_to_sleep = philo_atoi(argv[4]);
+	data->meals_to_eat = -1;
+	if (argv[5])
+		data->meals_to_eat = philo_atoi(argv[5]);
+	if (pthread_mutex_init(&data->print_lock, NULL))
+		return (0);
+	if (pthread_mutex_init(&data->stop_mutex, NULL))
+	{
+		pthread_mutex_destroy(&data->print_lock);
+		return (0);
 	}
 	return (1);
 }

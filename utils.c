@@ -3,23 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:38 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 12:07:48 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 22:10:14 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
-int	ft_isdigit(int c)
-{
-	if (c >= 48 && c <= 57)
-	{
-		return (c);
-	}
-	return (0);
-}
 
 long	get_time(void)
 {

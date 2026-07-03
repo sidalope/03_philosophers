@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 14:31:25 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 22:10:11 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,9 @@ static void	eat(t_philo *p)
 	pthread_mutex_unlock(&p->data->forks[p->right_fork]);
 }
 
+/*
+Let the philos wait in a non-blocking state
+*/
 static void	think(t_philo *p)
 {
 	long	think_ms;
@@ -69,6 +72,11 @@ static void	*lock_one(t_philo *p)
 	return (NULL);
 }
 
+/*
+when there is more than one philosopher overall
+while the simulation runs
+eat, sleep, and think forever or until sated
+*/
 void	*philo(void *arg)
 {
 	t_philo		*p;

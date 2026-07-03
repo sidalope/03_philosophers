@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 13:59:36 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 22:27:56 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,27 +28,35 @@ void	cleanup(t_data *data)
 	free(data->philos);
 }
 
-int	validate_input_and_init(char *argv[], t_data *data)
+static int	start_philo_threads(t_data *data, int *exit_status)
 {
 	int		i;
 
-	i = 1;
-	while (argv[i])
+	i = 0;
+	data->start_time = get_time();
+	while (i < data->n_philos)
 	{
-		if (philo_atoi(argv[i]) < 1)
-			return (0);
+		data->philos[i].last_eaten = data->start_time;
+		if (pthread_create(
+				&data->philos[i].thread, NULL, philo, &data->philos[i]))
+		{
+			set_stopped(data);
+			*exit_status = 1;
+			break ;
+		}
 		i++;
 	}
-	data->n_philos = philo_atoi(argv[1]);
-	data->time_to_die = philo_atoi(argv[2]);
-	data->time_to_eat = philo_atoi(argv[3]);
-	data->time_to_sleep = philo_atoi(argv[4]);
-	data->meals_to_eat = -1;
-	if (argv[5])
-		data->meals_to_eat = philo_atoi(argv[5]);
-	return (1);
+	return (i);
 }
 
+/*
+validate the number and the content of inputs
+initialise all mutexes philo data structures
+launch the threads
+start the monitor
+join back the number of threads created
+cleanup
+*/
 int	main(int argc, char *argv[])
 {
 	int			i;
@@ -62,31 +70,12 @@ int	main(int argc, char *argv[])
 	memset(&data, 0, sizeof(t_data));
 	if (!validate_input_and_init(argv, &data))
 		return (1);
-	if (pthread_mutex_init(&data.print_lock, NULL))
-		return (1);
-	if (pthread_mutex_init(&data.stop_mutex, NULL))
-	{
-		pthread_mutex_destroy(&data.print_lock);
-		return (1);
-	}
 	if (!init_forks_and_philos(&data))
 	{
 		cleanup(&data);
 		return (1);
 	}
-	data.start_time = get_time();
-	while (i < data.n_philos)
-	{
-		data.philos[i].last_eaten = data.start_time;
-		if (pthread_create(
-				&data.philos[i].thread, NULL, philo, &data.philos[i]))
-		{
-			set_stopped(&data);
-			exit_status = 1;
-			break ;
-		}
-		i++;
-	}
+	i = start_philo_threads(&data, &exit_status);
 	monitor(&data);
 	while (i)
 		pthread_join(data.philos[--i].thread, NULL);
