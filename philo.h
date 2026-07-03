@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:49 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 09:12:59 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 11:33:20 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,9 @@ typedef struct s_data
 }				t_data;
 
 // Utils
-int		ft_atoi(const char *str);
 long	get_time(void);
+void	philo_sleep(t_data *data, long sleep_ms);
+int		ft_atoi(const char *str);
 
 void	print_phil(t_philo *p, char *txt);
 

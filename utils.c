@@ -6,16 +6,11 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:38 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 10:30:01 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 11:33:37 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
-// void	philo_sleep()
-// {
-
-// }
 
 long	get_time(void)
 {
@@ -25,6 +20,20 @@ long	get_time(void)
 	gettimeofday(&tv, NULL);
 	time = tv.tv_sec * 1000 + tv.tv_usec / 1000;
 	return (time);
+}
+
+void	philo_sleep(t_data *data, long sleep_ms)
+{
+	long	start_time;
+
+	start_time = get_time();
+	while (get_time() - start_time < sleep_ms)
+	{
+		if (is_stopped(data))
+			break ;
+		usleep(100);
+	}
+	
 }
 
 static int	skip_whitespace(const char *str)

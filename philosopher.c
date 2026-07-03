@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 11:15:30 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 11:38:28 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ static void	eat(t_philo *p)
 	p->meals_eaten++;
 	pthread_mutex_unlock(&p->eating_mutex);
 	print_phil(p, "is eating");
-	usleep(p->data->time_to_eat * 1000);
+	philo_sleep(p->data, p->data->time_to_eat);
 	drop_forks(p);
 }
 
@@ -109,7 +109,7 @@ void	*philo(void *arg)
 		}
 		eat(p);
 		print_phil(p, "is sleeping");
-		usleep(p->data->time_to_sleep * 1000);
+		philo_sleep(p->data, p->data->time_to_sleep);
 		print_phil(p, "is thinking");
 		i++;
 	}

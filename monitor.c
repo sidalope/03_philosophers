@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 20:30:39 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 11:17:35 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 11:34:10 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,10 @@ void	monitor(t_data *data)
 	int			i;
 	int			still_eating;
 	long		last_eaten;
-	long		meals_eaten;
 
 	i = 0;
 	still_eating = 0;
 	last_eaten = 0;
-	meals_eaten = 0;
 	while (!is_stopped(data))
 	{
 		while (i < data->n_philos)
