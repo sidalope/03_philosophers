@@ -6,11 +6,20 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:38 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 11:33:37 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 12:07:48 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+int	ft_isdigit(int c)
+{
+	if (c >= 48 && c <= 57)
+	{
+		return (c);
+	}
+	return (0);
+}
 
 long	get_time(void)
 {
@@ -33,7 +42,6 @@ void	philo_sleep(t_data *data, long sleep_ms)
 			break ;
 		usleep(100);
 	}
-	
 }
 
 static int	skip_whitespace(const char *str)
@@ -47,31 +55,30 @@ static int	skip_whitespace(const char *str)
 	return (i);
 }
 
-int	ft_atoi(const char *str)
+int	philo_atoi(const char *str)
 {
+	long	integer;
 	int		i;
-	int		integer;
 	int		minus;
 
 	i = skip_whitespace(str);
 	integer = 0;
 	minus = 0;
-	if (str[i])
+	if (str[i] == '-')
+		minus = 1;
+	if (str[i] == '-' || str[i] == '+')
+		i++;
+	if (str[i] < '0' || str[i] > '9')
+		return (-1);
+	while (str[i] >= '0' && str[i] <= '9')
 	{
-		if (str[i] == '-')
-		{
-			minus = 1;
-			i++;
-		}
-		else if (str[i] == '+')
-			i++;
-		while (str[i] >= '0' && str[i] <= '9')
-		{
-			integer = integer * 10 + str[i] - '0';
-			i++;
-		}
-		if (minus)
-			integer *= -1;
+		integer = integer * 10 + (str[i++] - '0');
+		if (integer > 2147483647)
+			return (-1);
 	}
-	return (integer);
+	if (str[i])
+		return (-1);
+	if (minus)
+		integer *= -1;
+	return ((int)integer);
 }

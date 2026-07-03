@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 00:55:23 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 00:39:13 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 13:50:26 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,8 @@ static int	init_forks(t_data *data)
 		if (pthread_mutex_init(&data->forks[data->forks_mx_initialised], NULL))
 			return (0);
 		data->forks_mx_initialised++;
-		if (pthread_mutex_init(&data->philos[data->eating_mx_initialised].eating_mutex, NULL))
+		if (pthread_mutex_init(
+				&data->philos[data->eating_mx_initialised].eating_mutex, NULL))
 			return (0);
 		data->eating_mx_initialised++;
 	}

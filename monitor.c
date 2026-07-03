@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 20:30:39 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 11:34:10 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 13:52:42 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,8 @@
 
 void	set_stopped(t_data *data)
 {
-	// lock stopped mutex
 	pthread_mutex_lock(&data->stop_mutex);
-	// set the data stopped
 	data->stop_flag = 1;
-	// unlock stopped mutex
 	pthread_mutex_unlock(&data->stop_mutex);
 }
 
@@ -59,7 +56,7 @@ void	monitor(t_data *data)
 			}
 			pthread_mutex_lock(&data->philos[i].eating_mutex);
 			if (data->meals_to_eat != -1
-					&& data->philos[i].meals_eaten < data->meals_to_eat)
+				&& data->philos[i].meals_eaten < data->meals_to_eat)
 				still_eating = 1;
 			pthread_mutex_unlock(&data->philos[i].eating_mutex);
 			i++;
