@@ -20,7 +20,7 @@ make
 ### Usage
 
 ```bash
-./philo <num_philosophers> <time_to_die> <time_to_eat> <time_to_sleep>
+./philo <num_philosophers> <time_to_die> <time_to_eat> <time_to_sleep> [<num_times_each_must_eat>]
 ```
 
 | Argument | Description |
@@ -29,6 +29,7 @@ make
 | `time_to_die` | Milliseconds before starvation |
 | `time_to_eat` | Milliseconds spent eating |
 | `time_to_sleep` | Milliseconds spent sleeping |
+| `num_times_each_must_eat` | Optional: the simulation stops once every philosopher has eaten at least this many times |
 
 ### Example
 
@@ -51,4 +52,10 @@ make
 - [usleep man page](https://man7.org/linux/man-pages/man3/usleep.3.html)
 
 ### AI Usage
-- Generating a readme template
+- Initial research
+- In learner mode:
+	- Initial discussion and brainstorming
+	- Maintaining a working todo list
+	- Generating a readme template and maintaining the working copy
+	- Final edge case bug scans
+	- Batch edge case test execution
