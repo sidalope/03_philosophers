@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 01:13:30 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 10:18:41 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 11:15:30 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,24 +69,17 @@ static void	drop_forks(t_philo *p)
 		// error handling
 		return ;
 	}
-	print_phil(p, "has dropped a fork");
 	if(pthread_mutex_unlock(&p->data->forks[p->right_fork]))
 	{
 		// error handling
 		return ;
 	}
-	print_phil(p, "has dropped a fork");
 }
 
 // ADD EVER HANDLING TO MUTEX LOCKING AND UNLOCKING
 static void	eat(t_philo *p)
 {
 	take_forks(p);
-	// if (is_stopped(p->data))
-	// {
-	// 	drop_forks(p);
-	// 	return ;
-	// }
 	pthread_mutex_lock(&p->eating_mutex);
 	p->last_eaten = get_time();
 	p->meals_eaten++;
@@ -105,12 +98,12 @@ void	*philo(void *arg)
 	i = 0;
 	p = (t_philo *)arg;
 	meals_to_eat = p->data->meals_to_eat;
+	if (p->id % 2)
+		usleep((p->data->time_to_eat / 2) * 1000);
 	while (!is_stopped(p->data))
 	{
 		if (meals_to_eat != -1)
 		{
-			// FIX MEEEE
-			// And use the mutex
 			if (p->meals_eaten >= meals_to_eat)
 				return (NULL);
 		}

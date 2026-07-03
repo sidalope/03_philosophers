@@ -6,11 +6,16 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:38 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/02 00:46:56 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 10:30:01 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+// void	philo_sleep()
+// {
+
+// }
 
 long	get_time(void)
 {
