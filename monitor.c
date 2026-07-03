@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 20:30:39 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 13:52:42 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 14:29:01 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,6 @@ void	monitor(t_data *data)
 			set_stopped(data);
 		still_eating = 0;
 		i = 0;
-		usleep(500);
+		usleep(100);
 	}
 }

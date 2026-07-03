@@ -6,7 +6,7 @@
 /*   By: abisani <abisani@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 23:04:46 by abisani           #+#    #+#             */
-/*   Updated: 2026/07/03 13:49:29 by abisani          ###   ########.fr       */
+/*   Updated: 2026/07/03 13:59:36 by abisani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,6 @@ int	validate_input_and_init(char *argv[], t_data *data)
 	data->meals_to_eat = -1;
 	if (argv[5])
 		data->meals_to_eat = philo_atoi(argv[5]);
-	if (data->meals_to_eat == 0)
-		return (0);
 	return (1);
 }
 
@@ -58,7 +56,7 @@ int	main(int argc, char *argv[])
 	t_data		data;
 
 	i = 0;
-	exit = 0;
+	exit_status = 0;
 	if (argc < 5 || argc > 6)
 		return (1);
 	memset(&data, 0, sizeof(t_data));
